@@ -32,6 +32,8 @@
 | `gen_articles.py` | 从 PDF 按字号抽出长篇文章，生成 34 篇 `/articles/aNN.html` 与文集首页；每篇带 `schema.org/Article` JSON-LD、固定不变的文章 ID（URL 不随排序变化） |
 | `articles_map.py` | 由文章清单推导每篇的扫描页区间，供篇章页/扫描页做双向链接 |
 | `fix_sitemap.py` | 按页面内容 SHA-256 维护 `sitemap lastmod`：只有内容真的变了才更新日期 |
+| `gen_feed.py` | 生成 RSS `/feed.xml`（34 篇文集） |
+| `gen_image_sitemap.py` | 生成图片 sitemap `/sitemap-images.xml`（188 张扫描图） |
 | `stats.py` | 从 nginx 访问日志统计 PV/访客，逐日累计账本；公开 `stats.json` 不含访客 IP |
 
 建议运行顺序：
@@ -40,6 +42,8 @@
 python3 gen_pages.py
 python3 gen_chapters.py
 python3 gen_articles.py
+python3 gen_feed.py
+python3 gen_image_sitemap.py
 python3 fix_sitemap.py
 ```
 
