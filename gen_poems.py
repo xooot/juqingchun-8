@@ -188,7 +188,6 @@ def page_html(p, prev, nxt):
     {f'<a href="/poems/{nxt["slug"]}.html">{html.escape(nxt["title"])} →</a>' if nxt else '<a class="disabled" href="#">→</a>'}
   </nav>
   <div class="foot">
-    摘自《{COLLECTION}》· 作者 {AUTHOR}（甘肃庆阳第一中学退休教师，<a href="/articles/a34.html">《聚青春》序言</a>作者）<br>
     <a href="/poems/">诗词全集</a> · <a href="/">返回阅读器</a> · <a href="/about.html">关于《聚青春》</a> · <a href="/toc.html">全部目录</a>
   </div>
 </div>
