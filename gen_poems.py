@@ -149,7 +149,7 @@ def page_html(p, prev, nxt):
 <meta property="og:title" content="{html.escape(full)}｜四时行笔——杨治国老师节气诗存">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{DOMAIN}/poems/{p['slug']}.html">
-<meta property="og:image" content="{DOMAIN}/img/p001.webp">
+<meta property="og:image" content="{DOMAIN}/img/poems-cover.jpg">
 <style>
   :root {{ color-scheme: dark; }}
   body {{ margin:0; background:#1a1a1a; color:#ddd; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.95; }}
@@ -211,6 +211,7 @@ def index_html(poems):
         "name": COLLECTION,
         "description": COLLECTION_DESC,
         "url": DOMAIN + "/poems/",
+        "image": DOMAIN + "/img/poems-cover.jpg",
         "inLanguage": "zh-CN",
         "author": {"@type": "Person", "name": AUTHOR},
         "isPartOf": {"@type": "WebSite", "name": "聚青春 8.0", "url": DOMAIN + "/"},
@@ -238,7 +239,7 @@ def index_html(poems):
 <meta property="og:title" content="{COLLECTION}｜杨治国">
 <meta property="og:description" content="{COLLECTION_DESC}">
 <meta property="og:url" content="{DOMAIN}/poems/">
-<meta property="og:image" content="{DOMAIN}/img/p001.webp">
+<meta property="og:image" content="{DOMAIN}/img/poems-cover.jpg">
 <style>
   :root {{ color-scheme: dark; }}
   body {{ margin:0; background:#1a1a1a; color:#ddd; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.8; }}
@@ -247,6 +248,7 @@ def index_html(poems):
   .eyebrow a {{ color:#8a8a8a; text-decoration:none; }}
   h1 {{ font-size:23px; color:#fff; margin:10px 0 6px; font-weight:600; }}
   .sub {{ font-size:13px; color:#999; margin:0 0 6px; }}
+  .cover {{ width:100%; height:auto; border-radius:10px; display:block; margin:16px 0 4px; }}
   .intro {{ font-size:13.5px; color:#b5b5b5; margin:14px 0 22px; line-height:1.95; }}
   .intro a {{ color:#8ab4ff; }}
   h2 {{ font-size:15px; color:#b79a5e; margin:26px 0 10px; font-weight:500; letter-spacing:.08em; }}
@@ -266,6 +268,7 @@ def index_html(poems):
   <div class="eyebrow"><a href="/">聚青春 8.0</a> · 节气诗词</div>
   <h1>四时行笔</h1>
   <div class="sub">杨治国老师节气诗存 · 甘肃庆阳第一中学退休教师 · 共 {len(poems)} 首（2026 年）</div>
+  <img class="cover" src="/img/poems-cover.jpg" alt="《四时行笔——杨治国老师节气诗存》封面" width="1200" height="1600">
   <div class="intro">杨治国老师是《聚青春》纪念册<a href="/articles/a34.html">序言</a>的作者。本集收录他 2026 年按二十四节气与节令所作的诗词，计二十四节气 24 首、节令杂咏 10 首：或写农时物候、田园丰景，或记祭母深情、家国祝愿，格律谨严而语意清亮。谨以此集，向师长致敬。</div>
 
   <h2>二十四节气</h2>
