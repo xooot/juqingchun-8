@@ -34,6 +34,7 @@
 | `fix_sitemap.py` | 按页面内容 SHA-256 维护 `sitemap lastmod`：只有内容真的变了才更新日期 |
 | `gen_feed.py` | 生成 RSS `/feed.xml`（34 篇文集） |
 | `gen_image_sitemap.py` | 生成图片 sitemap `/sitemap-images.xml`（188 张扫描图） |
+| `gen_poems.py` | 把杨治国老师《四时行笔——杨治国老师节气诗存》PDF 解析成 34 首独立诗词页 `/poems/<slug>.html` 与索引页，带 `CreativeWork` JSON-LD |
 | `stats.py` | 从 nginx 访问日志统计 PV/访客，逐日累计账本；公开 `stats.json` 不含访客 IP |
 
 建议运行顺序：
