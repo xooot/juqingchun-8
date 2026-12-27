@@ -163,7 +163,6 @@ def page_html(p, prev, nxt):
   .poem p {{ margin:0 0 2px; }}
   .poem .seg {{ margin-top:16px; color:#b79a5e; font-size:15px; font-family:-apple-system,"PingFang SC",sans-serif; }}
   .note {{ font-size:12.5px; color:#888; margin:14px 0 0; }}
-  .date {{ font-size:12.5px; color:#888; margin:20px 0 0; text-align:right; }}
   nav.art {{ display:flex; justify-content:space-between; gap:8px; margin:30px 0 0; font-size:13px; }}
   nav.art a {{ color:#ddd; text-decoration:none; background:#2a2a2a; padding:8px 12px; border-radius:6px; }}
   nav.art a.disabled {{ visibility:hidden; }}
@@ -181,7 +180,6 @@ def page_html(p, prev, nxt):
   <div class="poem">
 {body_html}
   </div>
-  <div class="date">{html.escape(p["date_disp"])}</div>
   <nav class="art">
     {f'<a href="/poems/{prev["slug"]}.html">← {html.escape(prev["title"])}</a>' if prev else '<a class="disabled" href="#">←</a>'}
     <a href="/poems/">全部 {len(META)} 首</a>
