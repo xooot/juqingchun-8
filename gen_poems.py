@@ -268,7 +268,7 @@ def index_html(poems):
   <div class="eyebrow"><a href="/">聚青春 8.0</a> · 节气诗词</div>
   <h1>四时行笔</h1>
   <div class="sub">杨治国老师节气诗存 · 甘肃庆阳第一中学退休教师 · 共 {len(poems)} 首（2026 年）</div>
-  <img class="cover" src="/img/poems-cover.jpg" alt="《四时行笔——杨治国老师节气诗存》封面" width="1200" height="1600">
+  <img class="cover" src="/img/poems-cover.jpg" alt="《四时行笔——杨治国老师节气诗存》封面" width="1024" height="1536">
   <div class="intro">杨治国老师是《聚青春》纪念册<a href="/articles/a34.html">序言</a>的作者。本集收录他 2026 年按二十四节气与节令所作的诗词，计二十四节气 24 首、节令杂咏 10 首：或写农时物候、田园丰景，或记祭母深情、家国祝愿，格律谨严而语意清亮。谨以此集，向师长致敬。</div>
 
   <h2>二十四节气</h2>
