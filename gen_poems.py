@@ -149,7 +149,7 @@ def page_html(p, prev, nxt):
 <meta property="og:title" content="{html.escape(full)}｜四时行笔——杨治国老师节气诗存">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{DOMAIN}/poems/{p['slug']}.html">
-<meta property="og:image" content="{DOMAIN}/img/poems-banner.jpg?v=2">
+<meta property="og:image" content="{DOMAIN}/img/poems-banner.jpg?v=3">
 <style>
   :root {{ color-scheme: dark; }}
   body {{ margin:0; background:#1a1a1a; color:#ddd; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.95; }}
@@ -239,7 +239,7 @@ def index_html(poems):
 <meta property="og:title" content="{COLLECTION}｜杨治国">
 <meta property="og:description" content="{COLLECTION_DESC}">
 <meta property="og:url" content="{DOMAIN}/poems/">
-<meta property="og:image" content="{DOMAIN}/img/poems-banner.jpg?v=2">
+<meta property="og:image" content="{DOMAIN}/img/poems-banner.jpg?v=3">
 <style>
   :root {{ color-scheme: dark; }}
   body {{ margin:0; background:#1a1a1a; color:#ddd; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.8; }}
