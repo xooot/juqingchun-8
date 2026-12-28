@@ -176,6 +176,39 @@ def merge_paras(lines, poem=False):
     return [p for p in paras if p]
 
 
+def render_blocks(e):
+    blocks = e.get("blocks")
+    if not blocks:
+        return "\n".join(f"<p>{html.escape(p)}</p>" for p in e["paras"])
+    out = []
+    for b in blocks:
+        tx = html.escape(b.get("text", ""))
+        if b.get("t") == "h":
+            out.append(f'<h2 class="subh">{tx}</h2>')
+        else:
+            out.append(f"<p>{tx}</p>")
+    return "\n".join(out)
+
+
+def render_extras(e):
+    ex = e.get("extras") or []
+    if not ex:
+        return ""
+    parts = ['<section class="extras"><h2 class="exh">同页其他文字</h2>']
+    for x in ex:
+        ps = [" ".join(p.split()) for p in x.get("paras", [])]
+        if x.get("join") or (len(ps) > 8 and sum(len(s) for s in ps) / max(1, len(ps)) < 8):
+            ps = ["".join(s.strip() for s in ps)]
+        body = "".join(f"<p>{html.escape(s)}</p>" for s in ps if s.strip())
+        by = f'<div class="by">{html.escape(x["by"])}</div>' if x.get("by") else ""
+        note = f'<div class="by">{html.escape(x["by_note"])}</div>' if x.get("by_note") else ""
+        scan = f'<div class="src">原书扫描页 <a href="/p/{int(x["scan"].lstrip("p"))}.html">查看 →</a></div>' if x.get("scan") else ""
+        parts.append(f'<div class="extra"><div class="kind">{html.escape(x["kind"])}</div>'
+                     f'<div class="etitle">{html.escape(x["title"])}</div>{by}{body}{note}{scan}</div>')
+    parts.append("</section>")
+    return "\n".join(parts)
+
+
 def main():
     doc = pymupdf.open(PDF)
     entries = []
@@ -265,6 +298,11 @@ def main():
                             chapname=chapname, paras=paras, author=author,
                             subtitle=subtitle, chars=sum(len(p) for p in paras)))
 
+    try:
+        from articles_fixes import apply_fixes
+        apply_fixes(entries)
+    except Exception as ex:
+        print("articles_fixes skipped:", ex)
     os.makedirs(f"{WEB}/articles", exist_ok=True)
     keep = {e["id"] for e in entries}
     for old in os.listdir(f"{WEB}/articles"):
@@ -275,7 +313,7 @@ def main():
         aid = e["id"]
         prev = entries[n - 2]["id"] if n > 1 else None
         nxt = entries[n]["id"] if n < len(entries) else None
-        body = "\n".join(f"<p>{html.escape(p)}</p>" for p in e["paras"])
+        body = render_blocks(e) + ("\n" + render_extras(e) if e.get("extras") else "")
         cover = f"{DOMAIN}/img/p{e['start']:03d}.webp"
         second = f"{DOMAIN}/img/p{e['start']+1:03d}.webp" if e["end"] > e["start"] else None
         prange = (f"{e['start']-4}" if e["start"] == e["end"]
@@ -306,13 +344,23 @@ def main():
             "articleSection": e["chapname"],
             "wordCount": e["chars"],
         }
-        ld_json = '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False) + '</script>'
+        bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首页", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": "文集", "item": DOMAIN + "/articles/"},
+        ] + ([{"@type": "ListItem", "position": 3, "name": e["chapname"], "item": f'{DOMAIN}/chapters/{e["slug"]}.html'},
+              {"@type": "ListItem", "position": 4, "name": e["title"], "item": f"{DOMAIN}/articles/{aid}.html"}]
+             if e["slug"] else
+             [{"@type": "ListItem", "position": 3, "name": e["title"], "item": f"{DOMAIN}/articles/{aid}.html"}])}
+        ld_json = ('<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False) + '</script>\n'
+                   + '<script type="application/ld+json">' + _json.dumps(bc, ensure_ascii=False) + '</script>')
         page = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="Bz0QJ3Ek3rcH3PV9-JF6xEuYD2Dnc8zLCsv6QGwCTDk" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="聚青春 8.0" href="/feed.xml">
+
 <title>{html.escape(e['title'])}｜聚青春 8.0{(' · ' + e['chapname']) if e['chapname'] != e['title'] else ''}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{DOMAIN}/articles/{aid}.html">
@@ -337,6 +385,15 @@ def main():
   nav.art {{ display:flex; justify-content:space-between; gap:8px; margin:28px 0 0; font-size:13px; }}
   nav.art a {{ color:#ddd; text-decoration:none; background:#2a2a2a; padding:8px 12px; border-radius:6px; }}
   nav.art a.disabled {{ visibility:hidden; }}
+  .subh {{ font-size:17px; color:#e8e0cc; margin:26px 0 10px; font-weight:600; }}
+  .extras {{ margin-top:36px; border-top:1px solid #333; padding-top:8px; }}
+  .exh {{ font-size:16px; color:#c9b78a; margin:8px 0 6px; font-weight:500; }}
+  .extra {{ background:#202020; border-radius:10px; padding:14px 16px; margin:14px 0; }}
+  .extra .kind {{ font-size:11px; color:#8a8a8a; letter-spacing:.1em; }}
+  .extra .etitle {{ font-size:15.5px; color:#eee; margin:4px 0 8px; font-weight:600; }}
+  .extra p {{ font-size:14.5px; color:#ccc; text-indent:2em; margin:0 0 8px; }}
+  .extra .by {{ font-size:12.5px; color:#999; text-align:right; }}
+  .extra .src {{ font-size:11.5px; color:#777; margin-top:6px; }}
   .foot {{ margin-top:22px; font-size:12px; color:#777; }}
   .foot a {{ color:#999; }}
 </style>
