@@ -148,6 +148,8 @@ def chapter_page(i, ch):
 
 
 def about_page():
+    n_art = len([f for f in os.listdir(f"{WEB}/articles") if f.startswith("a") and f.endswith(".html")])
+    n_poem = len([f for f in os.listdir(f"{WEB}/poems") if f.endswith(".html") and f != "index.html"])
     ch_links = "\n".join(
         f'<li><a href="/chapters/{c[0]}.html"><b>{c[1]}</b>——{c[2]}</a>'
         f'<span class="rng">第 {c[3] - 4}–{c[4] - 4} 页</span></li>'
@@ -190,7 +192,7 @@ def about_page():
     <tr><th>成书</th><td>2016 年编纂（杨治国老师 2016 年 6 月 17 日作序），2016 年 9 月印制</td></tr>
     <tr><th>篇章</th><td>十个篇章（回忆、筹备、重逢、返乡、班会、欢聚、花絮、体育、美食、惜别），原书 194 页，在线公开 188 页</td></tr>
     <tr><th>编纂</th><td>由热心同学自发组织编辑部编纂，初 92 届、高 95 届同学共同撰稿、提供照片</td></tr>
-    <tr><th>在线版</th><td><a href="{DOMAIN}/">1995.tungsrock.cloud</a> —— 纪念册在线版，188 页原书扫描 + 34 篇文集全文，支持手机阅读</td></tr>
+    <tr><th>在线版</th><td><a href="{DOMAIN}/">1995.tungsrock.cloud</a> —— 纪念册在线版，188 页原书扫描 + {n_art} 篇文集全文，支持手机阅读</td></tr>
   </table>
   <h2>十个篇章</h2>
   <ul class="chlist">
@@ -198,8 +200,8 @@ def about_page():
   </ul>
   <h2>延伸阅读</h2>
   <ul class="chlist">
-    <li><a href="/articles/">《聚青春》文集（34 篇全文）</a></li>
-    <li><a href="/poems/">四时行笔——杨治国老师节气诗存（34 首）</a> —— 《聚青春》序言作者杨治国老师 2026 年所作二十四节气与节令诗词</li>
+    <li><a href="/articles/">《聚青春》文集（{n_art} 篇全文）</a></li>
+    <li><a href="/poems/">四时行笔——杨治国老师节气诗存（{n_poem} 首）</a> —— 《聚青春》序言作者杨治国老师 2026 年所作二十四节气与节令诗词</li>
   </ul>
   <div class="foot">上线时间：{LAUNCH} · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a><br>
   读者有问题或发现错漏，请联系维护者：<a href="mailto:wadebai@dotmail.com">wadebai@dotmail.com</a></div>
