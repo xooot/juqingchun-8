@@ -7,7 +7,7 @@ DOMAIN = "https://1995.tungsrock.cloud"
 WEB = "/home/agentuser/jqc8/web"
 PDF = "/home/agentuser/聚青春8.0.pdf"
 TODAY = datetime.date.today().isoformat()
-EDITION_DATE = "2026-12-26"   # 在线版本次发布日（写入 Article.dateModified）
+EDITION_DATE = "2026-12-28"   # 在线版本次发布日（写入 Article.dateModified）
 
 # (起始扫描页, 标题, 所属篇章 slug, 篇章名)
 TITLES = [  # (固定 id, 起始扫描页, 标题, 篇章 slug, 篇章名)  —— id 一经发布不再变更
@@ -37,7 +37,7 @@ TITLES = [  # (固定 id, 起始扫描页, 标题, 篇章 slug, 篇章名)  —�
     ("a23", 137, "二十年后球场再聚首", "tiyu", "体育篇"),
     ("a24", 144, "同学三载青春作伴", "tiyu", "体育篇"),
     ("a25", 153, "记忆中的那个味儿", "meishi", "美食篇"),
-    ("a26", 157, "20年，聚散依依", "meishi", "美食篇"),
+    ("a26", 157, "20年，聚散依依", "xibie", "惜别篇"),
     ("a27", 158, "家乡是种信仰", "xibie", "惜别篇"),
     ("a28", 159, "随感", "xibie", "惜别篇"),
     ("a29", 161, "青春作伴", "xibie", "惜别篇"),
@@ -204,9 +204,11 @@ def render_extras(e):
         body = "".join(f"<p>{html.escape(s)}</p>" for s in ps if s.strip())
         by = f'<div class="by">{html.escape(x["by"])}</div>' if x.get("by") else ""
         note = f'<div class="by">{html.escape(x["by_note"])}</div>' if x.get("by_note") else ""
+        note = note or (f'<div class="by">{html.escape(x["note"])}</div>' if x.get("note") else "")
+        link = f'<div class="src"><a href="{x["link"]}">{html.escape(x.get("link_text", "查看 →"))}</a></div>' if x.get("link") else ""
         scan = f'<div class="src">原书扫描页 <a href="/p/{int(x["scan"].lstrip("p"))}.html">查看 →</a></div>' if x.get("scan") else ""
         parts.append(f'<div class="extra"><div class="kind">{html.escape(x["kind"])}</div>'
-                     f'<div class="etitle">{html.escape(x["title"])}</div>{by}{body}{note}{scan}</div>')
+                     f'<div class="etitle">{html.escape(x["title"])}</div>{by}{body}{note}{link}{scan}</div>')
     parts.append("</section>")
     return "\n".join(parts)
 
@@ -331,7 +333,7 @@ def main():
             "headline": e["title"] if e["chapname"] == e["title"] else e["title"] + "｜《聚青春》" + e["chapname"],
             "description": "《聚青春》" + e["chapname"] + "：" + e["title"] + "。" + e["paras"][0][:80] + "……",
             "image": [cover],
-            "author": ({"@type": "Person", "name": e["author"].strip()} if e["author"]
+            "author": ({"@type": "Person", "name": re.sub(r"^(文|诗|词)\s*/\s*", "", e["author"].strip())} if e["author"]
                        else {"@type": "Organization", "name": "《聚青春》编辑部"}),
             "publisher": {"@type": "Organization", "name": "《聚青春》编辑部"},
             "isPartOf": {"@type": "Book", "name": "聚青春",
