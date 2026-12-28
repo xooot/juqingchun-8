@@ -472,6 +472,8 @@ def fix_a29(e):
     if cur:
         paras.append(cur)
     e["paras"] = p[:8]
+    e["subtitle"] = "——廿载同窗聚首小吟"
+    e["author"] = "诗 / 上官勇刚"
     new_page(e, "聚会杂记", "南军锋", "p161", paras, subtitle="2016 年 7 月 14 日于南京")
 
 
@@ -601,7 +603,7 @@ def fix_a08(e):
     e["blocks"] = _p(*p[:2])
     t8 = p[7]
     k = t8.find("聚会的日子一天天临近")
-    msg = p[2:7] + [t8[:k] + "2015.6.3"]
+    msg = p[2:7] + ["2015.6.3"]
     rest8 = t8[k:]
     t10 = p[9]
     k2 = t10.find("叁")
@@ -765,3 +767,4 @@ def fix_a43(e):
 FIXERS.update({"a01": fix_a01, "a03": fix_a03, "a06": fix_a06, "a08": fix_a08, "a09": fix_a09,
                "a12": fix_a12, "a16": fix_a16, "a17": fix_a17, "a18": fix_a18, "a24": fix_a24,
                "a26": fix_a26, "a31": fix_a31, "a39": fix_a39, "a43": fix_a43})
+
