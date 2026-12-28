@@ -15,6 +15,8 @@ TMPL = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="Bz0QJ3Ek3rcH3PV9-JF6xEuYD2Dnc8zLCsv6QGwCTDk" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="聚青春 8.0" href="/feed.xml">
+
 <title>聚青春 8.0 第{p}页｜甘肃庆阳一中初92届、高95届毕业二十周年纪念册</title>
 <meta name="description" content="《聚青春》纪念册扫描页{p}（全书公开188页）。《聚青春》记录甘肃庆阳一中初中1992届、高中1995届同学于2015年毕业二十周年重聚的珍贵时光，支持手机版在线阅读。">
 <link rel="canonical" href="{domain}/p/{p}.html">
@@ -40,6 +42,7 @@ TMPL = """<!DOCTYPE html>
   details.txt .body{{margin-top:10px}}
   details.txt .body p{{margin:0 0 10px;text-indent:2em;font-size:14px;line-height:1.95;color:#d0d0d0}}
 </style>
+{ld_json}
 </head>
 <body>
 <div class="wrap">
@@ -185,11 +188,17 @@ def main():
                      else '<a class="disabled" href="#">‹ 上一页</a>')
         next_html = (f'<a href="/p/{PAGES[k+1]}.html">第{PAGES[k+1]}页 ›</a>' if k + 1 < len(PAGES)
                      else '<a class="disabled" href="#">下一页 ›</a>')
+        import json as _json
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "首页", "item": DOMAIN + "/"},
+                  {"@type": "ListItem", "position": 2, "name": "全部目录", "item": DOMAIN + "/toc.html"},
+                  {"@type": "ListItem", "position": 3, "name": f"第 {p} 页", "item": f"{DOMAIN}/p/{p}.html"}]
+        bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}
+        ld_json = '<script type="application/ld+json">' + _json.dumps(bc, ensure_ascii=False) + '</script>'
         a = art_by_page.get(p)
         artlink = (f'<div class="artlink">📖 本页属于《{_html.escape(a["title"])}》，'
                    f'<a href="{DOMAIN}/articles/{a["id"]}.html">阅读本文全文 →</a></div>') if a else ""
         html = TMPL.format(p=p, idx=IDX[p], domain=DOMAIN, prev=prev_html, next=next_html,
-                           artlink=artlink,
+                           artlink=artlink, ld_json=ld_json,
                            textblock=text_block(texts.get(p, []), p, IDX[p]))
         with open(f"{WEB}/p/{p}.html", "w", encoding="utf-8") as f:
             f.write(html)

@@ -29,13 +29,13 @@ TITLES = [  # (固定 id, 起始扫描页, 标题, 篇章 slug, 篇章名)  —�
     ("a15", 109, "写给欢聚的同学们", "huanju", "欢聚篇"),
     ("a16", 116, "有你们 有青春", "huaxu", "花絮篇"),
     ("a17", 120, "没有如果的爱情", "huaxu", "花絮篇"),
-    ("a18", 128, "再见流连", "tiyu", "体育篇"),
+    ("a18", 128, "再见流连", "huaxu", "花絮篇"),
     ("a19", 132, "星火永不灭 足球情更深", "tiyu", "体育篇"),
     ("a20", 133, "高三那年的“萌芽杯”", "tiyu", "体育篇"),
     ("a21", 135, "足球赛甲队檄文", "tiyu", "体育篇"),
     ("a22", 136, "乙队剿匪总动员书", "tiyu", "体育篇"),
     ("a23", 137, "二十年后球场再聚首", "tiyu", "体育篇"),
-    ("a24", 144, "同学三载青春作伴", "meishi", "美食篇"),
+    ("a24", 144, "同学三载青春作伴", "tiyu", "体育篇"),
     ("a25", 153, "记忆中的那个味儿", "meishi", "美食篇"),
     ("a26", 157, "20年，聚散依依", "meishi", "美食篇"),
     ("a27", 158, "家乡是种信仰", "xibie", "惜别篇"),
@@ -185,6 +185,8 @@ def render_blocks(e):
         tx = html.escape(b.get("text", ""))
         if b.get("t") == "h":
             out.append(f'<h2 class="subh">{tx}</h2>')
+        elif b.get("t") == "quote":
+            out.append(f'<p class="poemq">{tx}</p>')
         else:
             out.append(f"<p>{tx}</p>")
     return "\n".join(out)
@@ -385,6 +387,7 @@ def main():
   nav.art {{ display:flex; justify-content:space-between; gap:8px; margin:28px 0 0; font-size:13px; }}
   nav.art a {{ color:#ddd; text-decoration:none; background:#2a2a2a; padding:8px 12px; border-radius:6px; }}
   nav.art a.disabled {{ visibility:hidden; }}
+  .poemq {{ font-style:normal; color:#d8cfae; padding:10px 14px; border-left:2px solid #6b5a34; background:#1f1d18; text-indent:0; }}
   .subh {{ font-size:17px; color:#e8e0cc; margin:26px 0 10px; font-weight:600; }}
   .extras {{ margin-top:36px; border-top:1px solid #333; padding-top:8px; }}
   .exh {{ font-size:16px; color:#c9b78a; margin:8px 0 6px; font-weight:500; }}

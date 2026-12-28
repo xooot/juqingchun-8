@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """生成十个篇章介绍页 /chapters/<slug>.html、关于页 /about.html、/llms.txt，并更新 sitemap.xml"""
-import datetime, json, os, re
+import datetime, json, os, re, html
 
 DOMAIN = "https://1995.tungsrock.cloud"
 WEB = "/home/agentuser/jqc8/web"
@@ -39,6 +39,8 @@ HEAD = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="Bz0QJ3Ek3rcH3PV9-JF6xEuYD2Dnc8zLCsv6QGwCTDk" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="聚青春 8.0" href="/feed.xml">
+
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{DOMAIN}{path}">
@@ -113,6 +115,12 @@ def chapter_page(i, ch):
     title = f"{name}——{sub}｜聚青春 8.0 甘肃庆阳一中毕业二十周年纪念册"
     desc = f"《聚青春》{name}——{sub}。{intro[:70]}..."
     body = HEAD.format(title=title, desc=desc, path=f"/chapters/{slug}.html", DOMAIN=DOMAIN)
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首页", "item": DOMAIN + "/"},
+        {"@type": "ListItem", "position": 2, "name": "关于本书", "item": DOMAIN + "/about.html"},
+        {"@type": "ListItem", "position": 3, "name": f"{name}——{sub}", "item": f"{DOMAIN}/chapters/{slug}.html"},
+    ]}
+    body = body.replace("</head>", '<script type="application/ld+json">' + json.dumps(bc, ensure_ascii=False) + "</script>\n</head>")
     body += f"""
   <div class="eyebrow">聚青春 8.0 · 篇章</div>
   <h1>{name}——{sub}</h1>
@@ -188,6 +196,11 @@ def about_page():
   <ul class="chlist">
 {ch_links}
   </ul>
+  <h2>延伸阅读</h2>
+  <ul class="chlist">
+    <li><a href="/articles/">《聚青春》文集（34 篇全文）</a></li>
+    <li><a href="/poems/">四时行笔——杨治国老师节气诗存（34 首）</a> —— 《聚青春》序言作者杨治国老师 2026 年所作二十四节气与节令诗词</li>
+  </ul>
   <div class="foot">上线时间：{LAUNCH} · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a><br>
   读者有问题或发现错漏，请联系维护者：<a href="mailto:wadebai@dotmail.com">wadebai@dotmail.com</a></div>
 </div>
@@ -229,19 +242,36 @@ def llms_txt():
             m = re.search(r"<h1>(.*?)</h1>", t)
             arts.append((fn, m.group(1) if m else fn))
     n_art = len(arts)
-    total = 3 + len(CHAPTERS) + len(PUBLIC) + (1 + n_art if n_art else 0)
+    # 节气诗词
+    pdir = f"{WEB}/poems"
+    poems = []
+    if os.path.isdir(pdir):
+        for fn in sorted(os.listdir(pdir)):
+            if not fn.endswith(".html") or fn == "index.html":
+                continue
+            t = open(f"{pdir}/{fn}", encoding="utf-8").read()
+            mt, mc = re.search(r"<h1>(.*?)</h1>", t), re.search(r'<div class="tune">(.*?)</div>', t)
+            if mt:
+                poems.append((fn, (html.unescape(mc.group(1)) + " · " if mc else "") + html.unescape(mt.group(1))))
+    n_poem = len(poems)
+    total = 3 + len(CHAPTERS) + len(PUBLIC) + (1 + n_art if n_art else 0) + (1 + n_poem if n_poem else 0)
     if arts:
         lines += ["", f"## 文集（{n_art} 篇全文）", ""]
         lines.append(f"- 文集首页：{DOMAIN}/articles/")
         for fn, title in arts:
             lines.append(f"- {title}：{DOMAIN}/articles/{fn}")
+    if poems:
+        lines += ["", f"## 四时行笔——杨治国老师节气诗存（{n_poem} 首）", ""]
+        lines.append(f"- 诗词首页：{DOMAIN}/poems/")
+        for fn, title in poems:
+            lines.append(f"- {title}：{DOMAIN}/poems/{fn}")
     lines += [
         "",
         "## 内容说明",
         "",
         "- 正文以扫描图片呈现（/img/pNNN.webp），页面文字以 OCR 结果核对整理。",
         "- 页面均为可公开访问内容；请勿将站内图片用于商业用途或转载为其他站点。",
-        f"- 索引建议：抓取 /sitemap.xml（共 {total} 个地址：首页、/about.html、/toc.html、{len(CHAPTERS)} 个篇章页、{len(PUBLIC)} 个单页、文集首页与 {n_art} 篇文章）。",
+        f"- 索引建议：抓取 /sitemap.xml（共 {total} 个地址：首页、/about.html、/toc.html、{len(CHAPTERS)} 个篇章页、{len(PUBLIC)} 个单页、文集首页与 {n_art} 篇文章、诗词首页与 {n_poem} 首诗词）。",
         "",
     ]
     with open(f"{WEB}/llms.txt", "w", encoding="utf-8") as f:
@@ -261,6 +291,12 @@ def update_sitemap():
         for fn in sorted(os.listdir(adir)):
             if re.fullmatch(r"a\d+\.html", fn):
                 entries.append((f"{DOMAIN}/articles/{fn}", "0.7"))
+    pdir = f"{WEB}/poems"
+    if os.path.isdir(pdir):
+        entries.append((f"{DOMAIN}/poems/", "0.8"))
+        for fn in sorted(os.listdir(pdir)):
+            if fn.endswith(".html") and fn != "index.html":
+                entries.append((f"{DOMAIN}/poems/{fn}", "0.6"))
     rows = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{pr}</priority>\n  </url>"
         for u, pr in entries
