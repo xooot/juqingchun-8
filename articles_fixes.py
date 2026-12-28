@@ -442,6 +442,8 @@ def fix_a24(e):
     e["subtitle"] = "原书 p144 体育图集题字：同学三载青春作伴　老友团聚温暖深情"
     e["author"] = "雷茜"
     t = p[0].replace("——雷茜", "", 1)
+    if t.startswith("玖"):
+        t = t[1:]
     k = t.find("聚会的午餐是饸饹面")
     intro = t[:k].strip()
     food = t[k:]
@@ -717,6 +719,8 @@ def fix_a24(e):
     e["subtitle"] = "原书 p144 体育图集题字：同学三载青春作伴　老友团聚温暖深情（雷茜）"
     e["author"] = ""
     t = p[0].replace("——雷茜", "", 1)
+    if t.startswith("玖"):
+        t = t[1:]
     k = t.find("聚会的午餐是饸饹面")
     intro = t[:k].strip()
     food = t[k:]
