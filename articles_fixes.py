@@ -440,8 +440,8 @@ def fix_a24(e):
     e["slug"] = "tiyu"
     e["chapname"] = "体育篇"
     e["subtitle"] = "原书 p144 体育图集题字：同学三载青春作伴　老友团聚温暖深情"
-    e["author"] = "雷茜玖"
-    t = p[0].replace("——雷茜玖", "", 1)
+    e["author"] = "雷茜"
+    t = p[0].replace("——雷茜", "", 1)
     k = t.find("聚会的午餐是饸饹面")
     intro = t[:k].strip()
     food = t[k:]
@@ -714,16 +714,16 @@ def fix_a24(e):
     p = e["paras"]
     e["slug"] = "tiyu"
     e["chapname"] = "体育篇"
-    e["subtitle"] = "原书 p144 体育图集题字：同学三载青春作伴　老友团聚温暖深情（雷茜玖）"
+    e["subtitle"] = "原书 p144 体育图集题字：同学三载青春作伴　老友团聚温暖深情（雷茜）"
     e["author"] = ""
-    t = p[0].replace("——雷茜玖", "", 1)
+    t = p[0].replace("——雷茜", "", 1)
     k = t.find("聚会的午餐是饸饹面")
     intro = t[:k].strip()
     food = t[k:]
     if intro.endswith("笑了"):
         intro = intro[:-2] + "笑了。"
-    e["blocks"] = [{"t": "p", "text": "同学三载青春作伴，老友团聚温暖深情。 —— 雷茜玖"}]
-    e["paras"] = ["同学三载青春作伴，老友团聚温暖深情。 —— 雷茜玖"]
+    e["blocks"] = [{"t": "p", "text": "同学三载青春作伴，老友团聚温暖深情。 —— 雷茜"}]
+    e["paras"] = ["同学三载青春作伴，老友团聚温暖深情。 —— 雷茜"]
     e["extras"] = [
         {"kind": "章节导语", "title": "难忘饸饹面飘香（美食篇导语）", "note": "原书未署名", "scan": "p146", "paras": [intro]},
         {"kind": "美食图文", "title": "饸饹面", "scan": "p147", "paras": [food] + p[1:4]},
