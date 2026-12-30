@@ -12,6 +12,14 @@ PHOTOS = [
      "返校同学在母校校园草坪上合影。"),
     ("img/reunion-stands.jpg", "看台上的重逢", 1800, 1012,
      "同学们在母校体育场看台台阶上合影。"),
+    ("img/reunion-steps.jpg", "楼前台阶上的合影", 1800, 1350,
+     "同学们在校园楼前的台阶上合影。"),
+    ("img/reunion-lawn2.jpg", "草坪上的合影", 1800, 1012,
+     "草坪上，以纪念石为背景的合影。"),
+    ("img/reunion-stone.jpg", "草坪上的纪念石", 1500, 2000,
+     "校园草坪上的纪念石。"),
+    ("img/reunion-cedar.jpg", "校园里的雪松", 1400, 1866,
+     "校园绿化带里的雪松。"),
 ]
 
 TITLE = "毕业三十周年返校留影｜初92届 高95届｜聚青春 8.0"
@@ -28,6 +36,9 @@ ld = {
     "about": {"@type": "Event", "name": "庆阳一中初92届 高95届同学毕业三十周年返校活动",
               "startDate": "2025", "location": {"@type": "Place", "name": "甘肃省庆阳第一中学"}},
     "image": [f"{DOMAIN}/{p[0]}" for p in PHOTOS],
+    "associatedMedia": {"@type": "VideoObject", "name": "返校活动留影视频",
+        "contentUrl": DOMAIN + "/img/reunion-clip.mp4", "thumbnailUrl": DOMAIN + "/img/reunion-clip-poster.jpg",
+        "uploadDate": "2026-12-30", "duration": "PT9S"},
 }
 crumbs = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -70,7 +81,7 @@ html = f'''<!DOCTYPE html>
   .intro {{ font-size:14px; color:#b5b5b5; margin:0 0 26px; }}
   figure {{ margin:0 0 30px; }}
   figure a {{ display:block; overflow:hidden; border-radius:10px; background:#111; }}
-  figure img {{ display:block; width:100%; height:auto; }}
+  figure img, figure video {{ display:block; width:100%; height:auto; }}
   figcaption {{ font-size:13px; color:#9a9a9a; margin-top:9px; padding-left:2px; }}
   figcaption b {{ color:#c8b07a; font-weight:500; margin-right:8px; }}
   .note {{ font-size:12px; color:#777; margin-top:8px; }}
@@ -88,7 +99,14 @@ html = f'''<!DOCTYPE html>
   <div class="rule"></div>
   <div class="intro">毕业三十年，同学们回到母校庆阳一中。校园里的「校友风采」展板，记着高 66 届毕业五十年、高 86 届毕业三十年、高 95 届毕业二十年的聚会瞬间；草坪上、看台上，又添了这一届人自己的合影。</div>
 {figs}
-  <div class="note">照片由同学提供，仅作母校与同学留念之用。</div>
+  <figure>
+    <video controls playsinline preload="metadata" poster="/img/reunion-clip-poster.jpg" width="1280" height="720">
+      <source src="/img/reunion-clip.mp4" type="video/mp4">
+      您的浏览器不支持视频播放。
+    </video>
+    <figcaption><b>校园留影（视频）</b>同学们在母校操场上的合影片段，约 10 秒。</figcaption>
+  </figure>
+  <div class="note">照片和视频由同学提供，仅作母校与同学留念之用。</div>
   <div class="foot"><a href="/">返回《聚青春》阅读器</a> · <a href="/articles/">文集</a> · <a href="/poems/">四时行笔</a> · <a href="/toc.html">全部目录</a> · <a href="/about.html">关于本书</a></div>
 </div>
 </body>
