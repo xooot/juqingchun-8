@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="Bz0QJ3Ek3rcH3PV9-JF6xEuYD2Dnc8zLCsv6QGwCTDk" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="聚青春 8.0" href="/feed.xml">
+
+<meta name="description" content="《聚青春》记录甘肃庆阳一中初中1992届、高中1995届同学于2015年毕业二十周年重聚的珍贵时光，收录校园回忆、师生情谊、故乡风物和聚会影像，支持手机版在线阅读。">
+<meta name="keywords" content="聚青春,聚青春8.0,聚青春手机版,聚青春在线阅读,聚青春完整版,庆阳一中,毕业二十周年,同学纪念册">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://1995.tungsrock.cloud/">
+<meta property="og:type" content="book">
+<meta property="og:title" content="聚青春 8.0｜甘肃庆阳一中初92届、高95届毕业二十周年纪念册">
+<meta property="og:description" content="《聚青春》记录甘肃庆阳一中初中1992届、高中1995届同学于2015年毕业二十周年重聚的珍贵时光，收录校园回忆、师生情谊、故乡风物和聚会影像，支持手机版在线阅读。">
+<meta property="og:url" content="https://1995.tungsrock.cloud/">
+<meta property="og:image" content="https://1995.tungsrock.cloud/img/p001.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>聚青春 8.0｜甘肃庆阳一中初92届、高95届毕业二十周年纪念册</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { background:#1a1a1a; color:#eee; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; height:100%; overflow:hidden; }
+  #viewer { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  #pageImg { max-width:100vw; max-height:100vh; object-fit:contain; user-select:none; -webkit-user-drag:none; transition:opacity .18s ease; }
+  .loading #pageImg { opacity:.4; }
+  /* top bar */
+  #topbar { position:fixed; top:0; left:0; right:0; padding:calc(env(safe-area-inset-top) + 8px) 12px 8px; background:linear-gradient(rgba(0,0,0,.7),transparent); display:flex; align-items:center; justify-content:space-between; z-index:10; opacity:1; transition:opacity .25s; }
+  #topbar.hidden { opacity:0; pointer-events:none; }
+  #title { font-size:15px; font-weight:600; }
+  #pgnum { font-size:13px; color:#aaa; background:rgba(255,255,255,.12); border-radius:12px; padding:3px 10px; }
+  #toclink { font-size:13px; color:#ddd; text-decoration:none; background:rgba(255,255,255,.12); border-radius:12px; padding:3px 10px; margin-right:6px; }
+  #aboutlink { font-size:13px; color:#ddd; text-decoration:none; background:rgba(255,255,255,.12); border-radius:12px; padding:3px 10px; margin-right:6px; }
+  #poemslink, #reunionlink { font-size:13px; color:#ddd; text-decoration:none; background:rgba(255,255,255,.12); border-radius:12px; padding:3px 10px; margin-right:6px; }
+  @media (max-width:430px) {
+    #aboutlink, #toclink, #poemslink, #reunionlink { font-size:12.5px; padding:3px 8px; margin-right:4px; }
+    #title { font-size:14px; }
+    #pgnum { font-size:12px; padding:3px 8px; }
+  }
+  /* 简介面板 */
+  #about { position:fixed; inset:0; z-index:30; background:rgba(0,0,0,.78); display:none; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:calc(env(safe-area-inset-top) + 48px) 16px calc(env(safe-area-inset-bottom) + 32px); }
+  #about.open { display:block; }
+  #about .card { max-width:640px; margin:0 auto; background:#242424; border-radius:12px; padding:22px 20px 26px; line-height:1.9; font-size:15px; color:#ddd; }
+  #about h2 { font-size:18px; color:#fff; margin:0 0 14px; text-align:center; font-weight:600; }
+  #about p { margin:0 0 14px; text-indent:2em; }
+  #about p.sub { text-indent:0; text-align:center; color:#9a9a9a; font-size:13px; margin-bottom:18px; }
+  #about .close { position:fixed; top:calc(env(safe-area-inset-top) + 8px); right:14px; font-size:13px; color:#ddd; background:rgba(255,255,255,.14); border:0; border-radius:12px; padding:5px 12px; }
+  /* bottom bar */
+  #botbar { position:fixed; bottom:0; left:0; right:0; padding:8px 12px calc(env(safe-area-inset-bottom) + 10px); background:linear-gradient(transparent,rgba(0,0,0,.75)); display:flex; gap:10px; align-items:center; z-index:10; opacity:1; transition:opacity .25s; }
+  #botbar.hidden { opacity:0; pointer-events:none; }
+  button { flex:1; border:none; border-radius:10px; padding:11px 0; font-size:15px; font-weight:600; background:rgba(255,255,255,.14); color:#fff; }
+  button:active { background:rgba(255,255,255,.28); }
+  #slider { flex:2.4; accent-color:#4da3ff; height:26px; }
+  #prevB { flex:.8; } #nextB { flex:.8; }
+  /* progress */
+  #prog { position:fixed; top:0; left:0; height:2px; background:#4da3ff; width:0; z-index:20; transition:width .15s; }
+  #spin { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); font-size:13px; color:#888; display:none; z-index:5; }
+  .loading #spin { display:block; }
+  #hint { position:fixed; bottom:70px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.6); border-radius:16px; padding:6px 14px; font-size:12px; color:#ccc; z-index:9; transition:opacity .5s; white-space:nowrap; }
+</style>
+</head>
+<body>
+<noscript>
+<style>html,body{height:auto!important;overflow:auto!important}</style>
+<div style="position:relative;z-index:100;background:#1a1a1a;color:#ddd;padding:16px;line-height:1.9;font-family:-apple-system,'PingFang SC',sans-serif;height:auto;overflow:auto">
+  <h1 style="font-size:20px;color:#fff">聚青春 8.0 · 寻觅之旅，匆匆那年</h1>
+  <p>《聚青春》是甘肃省庆阳一中初中1992届、高中1995届同学为纪念毕业二十周年而共同编纂的一部纪念册。2015年金秋，阔别多年的同学回到故乡庆阳，重返母校，再聚课堂。</p>
+  <p>全书分为回忆、筹备、重逢、返乡、班会、欢聚、花絮、体育、美食、惜别十个篇章，原书194页，网站公开188页扫描件与34篇文章全文，支持手机在线阅读。</p>
+  <p><img src="/img/p001.webp" alt="《聚青春》纪念册封面" style="max-width:100%;height:auto"></p>
+  <p><a href="/about.html" style="color:#8ab4ff">作品介绍与基本信息</a> · <a href="/articles/" style="color:#8ab4ff">全文文集（34篇）</a> · <a href="/poems/" style="color:#8ab4ff">四时行笔·杨治国老师节气诗存（34首）</a> · <a href="/toc.html" style="color:#8ab4ff">全部目录（188页）</a></p>
+</div>
+</noscript>
+<div id="prog"></div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "聚青春 8.0",
+  "alternateName": ["聚青春", "聚青春手机版", "聚青春8.0"],
+  "bookFormat": "https://schema.org/EBook",
+  "numberOfPages": 188,
+  "inLanguage": "zh-CN",
+  "url": "https://1995.tungsrock.cloud/",
+  "image": "https://1995.tungsrock.cloud/img/p001.webp",
+  "description": "《聚青春》记录甘肃庆阳一中初中1992届、高中1995届同学于2015年毕业二十周年重聚的珍贵时光，收录校园回忆、师生情谊、故乡风物和聚会影像，支持手机版在线阅读。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "聚青春在线阅读"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "聚青春 8.0 在线",
+  "url": "https://1995.tungsrock.cloud/",
+  "inLanguage": "zh-CN"
+}
+</script>
+<div id="topbar"><span id="title">聚青春 8.0</span><span><a id="aboutlink" href="#about">简介</a><a id="toclink" href="/articles/">文集</a><a id="poemslink" href="/poems/">诗词</a><a id="reunionlink" href="/reunion/">留影</a><a id="toclink" href="/toc.html">目录</a><span id="pgnum">1 / 188</span></span></div>
+<div id="about" role="dialog" aria-label="《聚青春》简介">
+  <button class="close" id="aboutClose">关闭</button>
+  <div class="card">
+    <h2>聚青春 · 寻觅之旅，匆匆那年</h2>
+    <p>《聚青春》是甘肃省庆阳一中初中1992届、高中1995届同学为纪念毕业二十周年而共同编纂的一部纪念册。</p>
+    <p>2015年金秋，阔别多年的同学从天南海北回到故乡庆阳，重返母校，再聚课堂，重温师生情谊，追寻那些共同走过的青春岁月。</p>
+    <p>全书分为回忆、筹备、重逢、返乡、班会、欢聚、花絮、体育、美食、惜别十个篇章，以文字、老照片和聚会影像，记录了昔日校园的点滴、二十年后的相聚，以及对恩师、母校和故乡的深深眷恋。</p>
+    <p>这是一份献给青春的纪念，也是一份留给岁月的礼物。愿多年以后，再次翻开这本书，我们依然能够认出当年的自己，记得那些曾经并肩走过的人。</p>
+    <p style="text-indent:0;margin-top:18px"><a href="/about.html" style="color:#9ecbff">查看关于本书的完整介绍与十个篇章 →</a><br><a href="/articles/" style="color:#9ecbff">阅读 43 篇文集全文 →</a><br><a href="/poems/" style="color:#9ecbff">《四时行笔》——杨治国老师节气诗存（34 首）→</a><br><a href="/reunion/" style="color:#9ecbff">毕业三十周年返校留影 →</a></p>
+    <p style="text-indent:0;font-size:13px;color:#8a8a8a;margin-top:10px">读者有问题或发现错漏，请联系维护者：<a href="mailto:wadebai@dotmail.com" style="color:#9ecbff">wadebai@dotmail.com</a></p>
+  </div>
+</div>
+<div id="viewer"><img id="pageImg" src="/img/p001.webp" alt="《聚青春》纪念册封面 · 甘肃庆阳一中初92届、高95届毕业二十周年纪念册" width="1191" height="1588"></div>
+<div id="spin">加载中…</div>
+<div id="hint">单击图片左右侧翻页 · 中间显示/隐藏菜单</div>
+<div id="botbar">
+  <button id="prevB">‹ 上一页</button>
+  <input type="range" id="slider" min="1" max="188" value="1">
+  <button id="nextB">下一页 ›</button>
+</div>
+<script>
+// 被移除的页码(附录通讯录 p185-190, 含个人联系方式)
+const SKIPPED = new Set([185,186,187,188,189,190]);
+const PAGES = [];
+for (let i = 1; i <= 194; i++) if (!SKIPPED.has(i)) PAGES.push(i);
+const TOTAL = PAGES.length;   // 188
+
+let cur = parseInt(location.hash.replace('#',''),10) || 1;
+if (cur < 1 || cur > TOTAL) cur = 1;
+function pageOf(idx){ return PAGES[Math.max(1, Math.min(TOTAL, idx)) - 1]; }
+const img = document.getElementById('pageImg');
+const viewer = document.getElementById('viewer');
+const pgnum = document.getElementById('pgnum');
+const slider = document.getElementById('slider');
+const prog = document.getElementById('prog');
+const cache = new Map();           // page -> HTMLImageElement (loaded)
+const prefetch = new Set();         // pages currently being prefetched
+let loadToken = 0;                  // discard stale loads
+
+function urlFor(p){ return `img/p${String(p).padStart(3,'0')}.webp`; }
+
+function loadImg(p){
+  if (cache.has(p)) return Promise.resolve(cache.get(p));
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => { cache.set(p, im); prefetch.delete(p); res(im); };
+    im.onerror = () => { prefetch.delete(p); rej(new Error('load fail ' + p)); };
+    im.src = urlFor(p);
+  });
+}
+
+function prefetchAround(idx){
+  [idx+1, idx+2, idx-1].forEach(n => {
+    if (n >= 1 && n <= TOTAL && !cache.has(PAGES[n-1]) && !prefetch.has(PAGES[n-1])) {
+      prefetch.add(PAGES[n-1]);
+      loadImg(PAGES[n-1]).catch(()=>{});
+    }
+  });
+}
+
+function show(p, pushHash = true){
+  p = Math.max(1, Math.min(TOTAL, p));
+  if (pushHash && p !== cur) location.hash = p;
+  cur = p;
+  const token = ++loadToken;
+  const realPage = pageOf(p);
+  const cached = cache.has(realPage);
+  document.body.classList.toggle('loading', !cached);
+  loadImg(realPage).then(im => {
+    if (token !== loadToken) return;
+    img.src = im.src;
+    document.body.classList.remove('loading');
+    prefetchAround(p);
+  }).catch(()=>{ document.body.classList.remove('loading'); });
+  pgnum.textContent = p + ' / ' + TOTAL;
+  slider.value = p;
+  prog.style.width = (p / TOTAL * 100) + '%';
+  document.title = '聚青春 8.0 第' + p + '页｜甘肃庆阳一中初92届、高95届毕业二十周年纪念册';
+}
+
+/* tap to toggle UI */
+let uiHidden = false;
+function toggleUI(){
+  uiHidden = !uiHidden;
+  document.getElementById('topbar').classList.toggle('hidden', uiHidden);
+  document.getElementById('botbar').classList.toggle('hidden', uiHidden);
+  prog.style.opacity = uiHidden ? 0 : 1;
+}
+viewer.addEventListener('click', e => {
+  if (e.target !== img) return;
+  const w = window.innerWidth;
+  const x = e.clientX;
+  if (x < w * 0.3) { show(cur - 1); }          // tap left third = prev
+  else if (x > w * 0.7) { show(cur + 1); }     // tap right third = next
+  else toggleUI();
+});
+
+/* swipe — 禁用滑动翻页：放大后拖动查看图片时会误触换页，翻页只用按钮/点击/滑杆/键盘 */
+
+/* controls */
+document.getElementById('prevB').onclick = () => show(cur - 1);
+document.getElementById('nextB').onclick = () => show(cur + 1);
+slider.addEventListener('input', () => pgnum.textContent = slider.value + ' / ' + TOTAL);
+slider.addEventListener('change', () => show(parseInt(slider.value,10)));
+
+/* 简介面板 */
+const aboutEl = document.getElementById('about');
+document.getElementById('aboutlink').addEventListener('click', e => { e.preventDefault(); aboutEl.classList.add('open'); });
+document.getElementById('aboutClose').addEventListener('click', () => aboutEl.classList.remove('open'));
+aboutEl.addEventListener('click', e => { if (e.target === aboutEl) aboutEl.classList.remove('open'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') aboutEl.classList.remove('open'); });
+
+/* keys */
+addEventListener('keydown', e => {
+  if (aboutEl.classList.contains('open')) return;
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') show(cur + 1);
+});
+
+addEventListener('hashchange', () => {
+  const p = parseInt(location.hash.replace('#',''),10);
+  if (p && p !== cur) show(p, false);
+});
+
+/* hide hint after 3s */
+setTimeout(() => { document.getElementById('hint').style.opacity = 0; }, 3000);
+
+show(cur, false);
+</script>
+</body>
+</html>

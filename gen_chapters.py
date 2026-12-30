@@ -202,6 +202,7 @@ def about_page():
   <ul class="chlist">
     <li><a href="/articles/">《聚青春》文集（{n_art} 篇全文）</a></li>
     <li><a href="/poems/">四时行笔——杨治国老师节气诗存（{n_poem} 首）</a> —— 《聚青春》序言作者杨治国老师 2026 年所作二十四节气与节令诗词</li>
+    <li><a href="/reunion/">毕业三十周年返校留影</a> —— 初 92 届、高 95 届同学毕业三十周年返校活动的照片</li>
   </ul>
   <div class="foot">上线时间：{LAUNCH} · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a><br>
   读者有问题或发现错漏，请联系维护者：<a href="mailto:wadebai@dotmail.com">wadebai@dotmail.com</a></div>
@@ -256,7 +257,7 @@ def llms_txt():
             if mt:
                 poems.append((fn, (html.unescape(mc.group(1)) + " · " if mc else "") + html.unescape(mt.group(1))))
     n_poem = len(poems)
-    total = 3 + len(CHAPTERS) + len(PUBLIC) + (1 + n_art if n_art else 0) + (1 + n_poem if n_poem else 0)
+    total = 4 + len(CHAPTERS) + len(PUBLIC) + (1 + n_art if n_art else 0) + (1 + n_poem if n_poem else 0)
     if arts:
         lines += ["", f"## 文集（{n_art} 篇全文）", ""]
         lines.append(f"- 文集首页：{DOMAIN}/articles/")
@@ -268,6 +269,10 @@ def llms_txt():
         for fn, title in poems:
             lines.append(f"- {title}：{DOMAIN}/poems/{fn}")
     lines += [
+        "",
+        "## 母校留影",
+        "",
+        f"- 毕业三十周年返校留影：{DOMAIN}/reunion/",
         "",
         "## 内容说明",
         "",
@@ -296,6 +301,7 @@ def update_sitemap():
     pdir = f"{WEB}/poems"
     if os.path.isdir(pdir):
         entries.append((f"{DOMAIN}/poems/", "0.8"))
+        entries.append((f"{DOMAIN}/reunion/", "0.8"))
         for fn in sorted(os.listdir(pdir)):
             if fn.endswith(".html") and fn != "index.html":
                 entries.append((f"{DOMAIN}/poems/{fn}", "0.6"))
